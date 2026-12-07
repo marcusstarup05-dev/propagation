@@ -21,18 +21,19 @@ def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> lis
     parameters = input[1:] # Makes a list of the last parameters in input
 
     if type[0] == "Constant":
-        return parameters
+        (const,) = parameters
+        return np.full(sample_size, const, dtype=float)
 
     if type[0] == "Normal":
         mu, sigma = parameters
         return rng.normal(loc = mu, scale = sigma, size = sample_size)
     
     if type[0] == "Poisson":
-        lam = parameters
+        (lam,) = parameters
         return rng.poisson(lam = lam, size = sample_size)
     
     if type[0] == "Empirical":
-        data = parameters
+        (data,) = parameters
         return rng.choice(np.array[data], size = sample_size, replace = True)
     
 
@@ -46,6 +47,8 @@ def Propegate(rng: np.random.Generator, inputs: tuple,function: Callable[(list),
         function: The specified function as an Callable e.g. 'f = lambda x, y: x * np.exp(-y)  '
         sample_size: Number of samples to call. Set to 10.000 by default 
 
+    Returns: 
+        np.array: The raw propagated values. Use e.g. '.mean(), .std()' or plot a histogram.
     """
     samples = [sample_input(input, rng, sample_size) for spec in inputs] # Generates samples for every input variable
     return np.asarray(function(*samples)) # Evaluates the function over all input samples using the * command
