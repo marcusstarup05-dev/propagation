@@ -1,12 +1,22 @@
 import numpy as np
 
-def Monte_carlo(input: tuple, rng: np.random.Generator, sample_size: int)-> list[float]:
+def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> list[float]:
+    """
+    Returns sample_size random values for a single uncertain input
+
+    Args:
+        input: Specification of function and input parameters e.g. '[("Normal", 1, 0.5), ("Poisson", 1)]'
+        rng: Random number generator e.g. 'np.random.default_rng(42)'
+        sample_size: Number of samples to call
+    Returns: 
+        list[float]: numpy.array of sample_size shape    
+    
+    """
 
 
-    #inputs = [("Constant", const), ("Normal", mu, sigma), ("Poisson", lam), ("Empirical", data)]
 
-    type = input[0]
-    parameters = input[1:]
+    type = input[0] # Sets the str input to type
+    parameters = input[1:] # Makes a list of the last parameters in input
 
     if type[0] == "Constant":
         return parameters
@@ -24,3 +34,4 @@ def Monte_carlo(input: tuple, rng: np.random.Generator, sample_size: int)-> list
         return rng.choice(np.array[data], size = sample_size, replace = True)
     
 
+def Propegate(): 
