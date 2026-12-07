@@ -6,7 +6,7 @@ def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> lis
     Returns sample_size random values for a single uncertain input
 
     Args:
-        input: Specification of function and input parameters e.g. '[("Normal", 1, 0.5), ("Poisson", 1)]'
+        input: Specification of distribution and input parameters e.g. '[("Normal", 1, 0.5), ("Poisson", 1)]'
         rng: Random number generator e.g. 'np.random.default_rng(42)'
         sample_size: Number of samples to call
 
@@ -36,6 +36,16 @@ def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> lis
         return rng.choice(np.array[data], size = sample_size, replace = True)
     
 
-def Propegate(rng: np.random.Generator, inputs: tuple,function: Callable[(list), list], sample_size):
+def Propegate(rng: np.random.Generator, inputs: tuple,function: Callable[(list), list], sample_size: int = 10000):
+    """
+    Propagate uncertainties through a function by Monte Carlo.
+
+    Args: 
+        rng: seed for the random generator e.g. 'np.random.default_rng(1)'
+        inputs: Specification of distribution and input parameters e.g. '[("Normal", 1, 0.5), ("Poisson", 1)]'
+        function: The specified function as an Callable e.g. 'f = lambda x, y: x * np.exp(-y)  '
+        sample_size: Number of samples to call. Set to 10.000 by default 
+
+    """
     samples = [sample_input(input, rng, sample_size) for spec in inputs] # Generates samples for every input variable
     return np.asarray(function(*samples)) # Evaluates the function over all input samples using the * command
