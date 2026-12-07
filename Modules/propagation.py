@@ -3,7 +3,8 @@ from collections.abc import Callable
 
 def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> list[float]:
     """
-    Returns sample_size random values for a single uncertain input
+    Introduction:
+        Returns sample_size random values for a single uncertain input
 
     Args:
         input: Specification of distribution and input parameters e.g. '[("Normal", 1, 0.5), ("Poisson", 1)]'
@@ -17,29 +18,30 @@ def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> lis
 
 
 
-    type = input[0] # Sets the str input to type
+    type = input[0].lower() # Sets the str input to type
     parameters = input[1:] # Makes a list of the last parameters in input
 
-    if type[0] == "Constant":
+    if type == "constant":
         (const,) = parameters
         return np.full(sample_size, const, dtype=float)
 
-    if type[0] == "Normal":
+    if type == "normal":
         mu, sigma = parameters
         return rng.normal(loc = mu, scale = sigma, size = sample_size)
     
-    if type[0] == "Poisson":
+    if type == "poisson":
         (lam,) = parameters
         return rng.poisson(lam = lam, size = sample_size)
     
-    if type[0] == "Empirical":
+    if type == "empirical":
         (data,) = parameters
-        return rng.choice(np.array[data], size = sample_size, replace = True)
+        return rng.choice(np.array(data), size = sample_size, replace = True)
     
 
-def Propegate(rng: np.random.Generator, inputs: tuple,function: Callable[(list), list], sample_size: int = 10000):
+def Propagate(rng: np.random.Generator, inputs: tuple,function: Callable[...,list], sample_size: int = 10000) -> list[float]:
     """
-    Propagate uncertainties through a function by Monte Carlo.
+    Introduction:
+        Propagate uncertainties through a function by Monte Carlo.
 
     Args: 
         rng: seed for the random generator e.g. 'np.random.default_rng(1)'
@@ -50,5 +52,5 @@ def Propegate(rng: np.random.Generator, inputs: tuple,function: Callable[(list),
     Returns: 
         np.array: The raw propagated values. Use e.g. '.mean(), .std()' or plot a histogram.
     """
-    samples = [sample_input(input, rng, sample_size) for spec in inputs] # Generates samples for every input variable
-    return np.asarray(function(*samples)) # Evaluates the function over all input samples using the * command
+    samples = [sample_input(input, rng, sample_size) for input in inputs] # Generates samples for every input variable
+    return np.array(function(*samples)) # Evaluates the function over all input samples using the * command
