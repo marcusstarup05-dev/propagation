@@ -1,4 +1,5 @@
 import numpy as np
+from collections.abc import Callable
 
 def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> list[float]:
     """
@@ -8,6 +9,7 @@ def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> lis
         input: Specification of function and input parameters e.g. '[("Normal", 1, 0.5), ("Poisson", 1)]'
         rng: Random number generator e.g. 'np.random.default_rng(42)'
         sample_size: Number of samples to call
+
     Returns: 
         list[float]: numpy.array of sample_size shape    
     
@@ -34,4 +36,6 @@ def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> lis
         return rng.choice(np.array[data], size = sample_size, replace = True)
     
 
-def Propegate(): 
+def Propegate(rng: np.random.Generator, inputs: tuple,function: Callable[(list), list], sample_size):
+    samples = [sample_input(input, rng, sample_size) for spec in inputs] # Generates samples for every input variable
+    return np.asarray(function(*samples)) # Evaluates the function over all input samples using the * command
