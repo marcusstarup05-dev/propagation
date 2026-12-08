@@ -9,10 +9,11 @@ def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> lis
     Args:
         input: Specification of distribution and input parameters e.g. '[("Normal", 1, 0.5), ("Poisson", 1)]'
         rng: Random number generator e.g. 'np.random.default_rng(42)'
-        sample_size: Number of samples to call
+            sample_size: Number of samples to call
 
     Returns: 
-        list[float]: numpy.array of sample_size shape    
+        list[float]: 
+            numpy.array of sample_size shape    
     
     """
 
@@ -38,7 +39,7 @@ def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> lis
         return rng.choice(np.array(data), size = sample_size, replace = True)
     
 
-def Propagate(rng: np.random.Generator, inputs: tuple,function: Callable[...,list], sample_size: int = 10000) -> list[float]:
+def Propagate(rng: np.random.Generator, inputs: tuple,function: Callable[...,list], sample_size: int = 10000) -> np.array:
     """
     Introduction:
         Propagate uncertainties through a function by Monte Carlo.
