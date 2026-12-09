@@ -37,6 +37,10 @@ def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> lis
     if type == "empirical":
         (data,) = parameters
         return rng.choice(np.array(data), size = sample_size, replace = True)
+
+    if type == "uniform_square":
+        range1, range2 = parameters
+        return rng.uniform(range1, range2, size= sample_size), rng.uniform(range1, range2, size= sample_size)
     
 
 def Propagate(rng: np.random.Generator, inputs: tuple,function: Callable[...,list], sample_size: int = 10000) -> np.array:
@@ -54,4 +58,4 @@ def Propagate(rng: np.random.Generator, inputs: tuple,function: Callable[...,lis
         np.array: The raw propagated values. Use e.g. '.mean(), .std()' or plot a histogram.
     """
     samples = [sample_input(input, rng, sample_size) for input in inputs] # Generates samples for every input variable
-    return np.array(function(*samples)) # Evaluates the function over all input samples using the * command
+    return np.array(function(*samples)) # Evaluates the function over all input samples using the * command inside the function
