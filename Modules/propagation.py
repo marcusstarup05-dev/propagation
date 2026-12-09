@@ -13,7 +13,7 @@ def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> lis
 
     Returns: 
         list[float]: 
-            numpy.array of sample_size shape    
+            numpy.array of sample_size shape. In case of "uniform_square" is list[float,float] returned.
     
     """
 
