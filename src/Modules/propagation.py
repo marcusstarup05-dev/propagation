@@ -6,7 +6,7 @@ import numpy as np
 class RandomInput:
 
     def sample(self, rng: np.random.Generator) -> Any:
-
+        ...
 
 class Constant(RandomInput):
 
@@ -64,5 +64,9 @@ def Propagate(rng: np.random.Generator, inputs: tuple,function: Callable[...,lis
     Returns: 
         np.array: The raw propagated values. Use e.g. '.mean(), .std()' or plot a histogram.
     """
-    samples = [sample_input(input, rng, sample_size) for input in inputs] # Generates samples for every input variable
-    return np.array(function(*samples)) # Evaluates the function over all input samples using the * command inside the function
+    outputs = []
+    for _ in range(sample_size):
+        args = [x.sample(rng) for x in inputs]
+        outputs.append(function(*args))
+
+    return np.array(outputs)
