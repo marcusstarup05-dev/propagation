@@ -20,20 +20,16 @@ class Constant(RandomInput):
 class Normal:
 
     def __init__(self, mean: float, std: float) -> None:
-        # store mean and std as attributes
         self.mean = mean 
         self.std = std
 
     def sample(self, rng: np.random.Generator) -> float:
-        # draw random numbers using the provided mean and std by calling the `sample` method
         return rng.normal(self.mean, self.std)
 
 class Empirical(RandomInput):
 
     def __init__(self, values: Iterable[Any]) -> None:
         self.values = list(values)
-
-
 
     def sample(self, rng: np.random.Generator) -> Any:
         return self.values[rng.integers(len(self.values))]
