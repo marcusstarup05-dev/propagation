@@ -1,47 +1,54 @@
+from collections.abc import Callable, Iterable
+from typing import Any
 import numpy as np
-from collections.abc import Callable
-
-def sample_input(input: tuple, rng: np.random.Generator, sample_size: int)-> list[float]:
-    """
-    Introduction:
-        Returns sample_size random values for a single uncertain input
-
-    Args:
-        input: Specification of distribution and input parameters e.g. '[("Normal", 1, 0.5), ("Poisson", 1)]'
-        rng: Random number generator e.g. 'np.random.default_rng(42)'
-            sample_size: Number of samples to call
-
-    Returns: 
-        list[float]: 
-            numpy.array of sample_size shape. In case of "uniform_square" is list[float,float] returned.
-    
-    """
 
 
+class RandomInput:
 
-    type = input[0].lower() # Sets the str input to type
-    parameters = input[1:] # Makes a list of the last parameters in input
+    def sample(self, rng: np.random.Generator) -> Any:
 
-    if type == "constant":
-        (const,) = parameters
-        return np.full(sample_size, const, dtype=float)
 
-    if type == "normal":
-        mu, sigma = parameters
-        return rng.normal(loc = mu, scale = sigma, size = sample_size)
-    
-    if type == "poisson":
-        (lam,) = parameters
-        return rng.poisson(lam = lam, size = sample_size)
-    
-    if type == "empirical":
-        (data,) = parameters
-        return rng.choice(np.array(data), size = sample_size, replace = True)
+class Constant(RandomInput):
 
-    if type == "uniform_square":
-        range1, range2 = parameters
-        return rng.uniform(range1, range2, size= sample_size), rng.uniform(range1, range2, size= sample_size)
-    
+    def __init__(self, value: Any) -> None:
+        self.value = value
+
+    def sample(self, rng: np.random.Generator) -> Any:
+        return self.value
+
+
+class Normal:
+
+    def __init__(self, mean: float, std: float) -> None:
+        # store mean and std as attributes
+        self.mean = mean 
+        self.std = std
+
+    def sample(self, rng: np.random.Generator) -> float:
+        # draw random numbers using the provided mean and std by calling the `sample` method
+        return rng.normal(self.mean, self.std)
+
+class Empirical(RandomInput):
+
+    def __init__(self, values: Iterable[Any]) -> None:
+        self.values = list(values)
+
+
+
+    def sample(self, rng: np.random.Generator) -> Any:
+        return self.values[rng.integers(len(self.values))]
+
+
+class Model(RandomInput):
+
+
+    def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
+        self.model = model
+
+    def sample(self, rng: np.random.Generator) -> Any:
+        return self.model(rng)
+
+
 
 def Propagate(rng: np.random.Generator, inputs: tuple,function: Callable[...,list], sample_size: int = 10000) -> np.array:
     """
