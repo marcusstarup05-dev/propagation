@@ -17,7 +17,7 @@ class Constant(RandomInput):
         return self.value
 
 
-class Normal:
+class Normal(RandomInput):
 
     def __init__(self, mean: float, std: float) -> None:
         self.mean = mean 
@@ -45,14 +45,14 @@ class Model(RandomInput):
 
 
 
-def Propagate(rng: np.random.Generator, inputs: tuple,function: Callable[...,list], sample_size: int = 10000) -> np.array:
+def Propagate(rng: np.random.Generator, inputs: list[RandomInput],function: Callable[...,list], sample_size: int = 10000) -> np.array:
     """
     Introduction:
         Propagate uncertainties through a function by Monte Carlo.
 
     Args: 
         rng: seed for the random generator e.g. 'np.random.default_rng(1)'
-        inputs: Specification of distribution and input parameters e.g. '[("Normal", 1, 0.5), ("Poisson", 1)]'
+        inputs: Specification of distribution and input parameters e.g. '[Normal(1, 0.5), Constant(2)]'
         function: The specified function as an Callable e.g. 'f = lambda x, y: x * np.exp(-y)  '
         sample_size: Number of samples to call. Set to 10.000 by default 
 
