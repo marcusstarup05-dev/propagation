@@ -1,4 +1,4 @@
-from collections.abc import Callable, Iterable
+from collections.abc import Callable
 from typing import Any
 import numpy as np
 
@@ -28,7 +28,7 @@ class Normal:
 
 class Empirical(RandomInput):
 
-    def __init__(self, values: Iterable[Any]) -> None:
+    def __init__(self, values: Any) -> None:
         self.values = list(values)
 
     def sample(self, rng: np.random.Generator) -> Any:
@@ -36,7 +36,6 @@ class Empirical(RandomInput):
 
 
 class Model(RandomInput):
-
 
     def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
         self.model = model
